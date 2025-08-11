@@ -1,0 +1,37 @@
+{
+  "name": "zerelle",
+  "version": "1.0.0",
+  "description": "AI-powered skincare personalization platform",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "backend": "cd backend && npm start",
+    "backend:dev": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm start",
+    "frontend:dev": "cd frontend && npm start",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "seed": "cd backend && npm run seed",
+    "test": "cd backend && npm run test-api",
+    "build": "cd frontend && npm run build",
+    "setup": "npm run install:all && npm run seed"
+  },
+  "keywords": [
+    "skincare",
+    "ai",
+    "personalization",
+    "beauty",
+    "react",
+    "nodejs",
+    "mongodb"
+  ],
+  "author": "Zerelle Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}

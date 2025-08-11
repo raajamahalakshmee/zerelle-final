@@ -1,0 +1,54 @@
+{
+  "name": "zerelle-skincare",
+  "version": "1.0.0",
+  "description": "AI-powered skincare analysis and product recommendation MCP server",
+  "main": "mcp_server.py",
+  "tools": [
+    {
+      "name": "analyze_skin",
+      "description": "Analyze skin conditions from image data using Google Vision API",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image_path": {
+            "type": "string",
+            "description": "Path to skin image file"
+          },
+          "location": {
+            "type": "string",
+            "description": "User location for weather data (optional)"
+          }
+        },
+        "required": ["image_path"]
+      }
+    },
+    {
+      "name": "get_products",
+      "description": "Get skincare product recommendations based on skin concerns",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "skin_concerns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of skin concerns (acne, wrinkles, dryness, etc.)"
+          },
+          "budget": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "Budget preference for product recommendations"
+          }
+        }
+      }
+    }
+  ],
+  "capabilities": [
+    "image_analysis",
+    "product_recommendations",
+    "weather_integration"
+  ],
+  "author": "Rajamahalakshmee",
+  "repository": "https://github.com/raajamahalakshmee/zerelle"
+}

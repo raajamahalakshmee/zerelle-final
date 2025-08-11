@@ -1,0 +1,39 @@
+{
+  "name": "Zerelle - AI-Powered Skincare",
+  "short_name": "Zerelle",
+  "description": "Personalized skincare recommendations powered by AI and computer vision",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8B4513",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["health", "beauty", "lifestyle"],
+  "icons": [],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Take Skin Quiz",
+      "short_name": "Quiz",
+      "description": "Start your personalized skincare journey",
+      "url": "/quiz",
+      "icons": []
+    },
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your skincare routine and progress",
+      "url": "/dashboard",
+      "icons": []
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
+}

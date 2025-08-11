@@ -1,0 +1,9 @@
+@echo off
+echo Starting Zerelle Backend...
+cd /d "d:\Rajamahalakshmee\projects\zerelle\Zerelle\backend"
+
+echo Initializing database...
+python init_db.py
+
+echo Starting FastAPI server...
+python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000

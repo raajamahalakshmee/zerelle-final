@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "Zerelle/frontend/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    },
+    {
+      "src": "puch_ai_server.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/puch_ai_server.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/Zerelle/frontend/build/$1"
+    }
+  ]
+}
