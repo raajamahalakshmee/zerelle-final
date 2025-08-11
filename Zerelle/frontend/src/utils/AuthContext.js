@@ -17,7 +17,11 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('token'));
 
   // Configure axios defaults
-  axios.defaults.baseURL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api/v1';
+  const baseURL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api/v1';
+  axios.defaults.baseURL = baseURL;
+  axios.defaults.timeout = 10000; // 10 second timeout
+  
+  console.log('API Base URL:', baseURL);
 
   useEffect(() => {
     if (token) {
@@ -43,14 +47,20 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (emailOrUsername, password) => {
     try {
+      console.log('Attempting login with:', emailOrUsername);
       const form = new URLSearchParams();
       form.append('username', emailOrUsername);
       form.append('password', password);
+      
       const response = await axios.post('/auth/login', form, {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
       });
 
       const { access_token } = response.data;
+      if (!access_token) {
+        throw new Error('No access token received');
+      }
+      
       setToken(access_token);
       localStorage.setItem('token', access_token);
       axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
@@ -58,9 +68,20 @@ export const AuthProvider = ({ children }) => {
       await fetchUser();
       return { success: true };
     } catch (error) {
+      console.error('Login error:', error);
+      let errorMessage = 'Login failed';
+      
+      if (error.code === 'ECONNREFUSED' || error.message.includes('Network Error')) {
+        errorMessage = 'Cannot connect to server. Please check if the backend is running.';
+      } else if (error.response?.status === 401) {
+        errorMessage = 'Invalid email or password';
+      } else if (error.response?.data?.detail) {
+        errorMessage = error.response.data.detail;
+      }
+      
       return {
         success: false,
-        error: error.response?.data?.detail || error.response?.data?.message || 'Login failed'
+        error: errorMessage
       };
     }
   };

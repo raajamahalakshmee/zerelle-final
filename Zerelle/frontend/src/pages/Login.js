@@ -92,14 +92,14 @@ const Login = () => {
             transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
             className="flex justify-center"
           >
-            <div className="w-16 h-16 bg-brand-coffee rounded-full flex items-center justify-center">
+            <div className="w-16 h-16 bg-zerelle-coffee rounded-full flex items-center justify-center">
               <Sparkles className="h-8 w-8 text-white" />
             </div>
           </motion.div>
-          <h2 className="mt-6 text-3xl font-serif font-bold text-brand-coffee">
+          <h2 className="mt-6 text-3xl font-serif font-bold text-zerelle-coffee">
             {translations.header.welcomeBack}
           </h2>
-          <p className="mt-2 text-brand-coffee-light">
+          <p className="mt-2 text-zerelle-coffee-light">
             {translations.header.signInToAccount}
           </p>
         </div>
@@ -114,12 +114,12 @@ const Login = () => {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* Email Field */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-brand-coffee mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-zerelle-coffee mb-2">
                 {translations.form.emailAddress}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 text-brand-coffee-light" />
+                  <Mail className="h-5 w-5 text-zerelle-coffee-light" />
                 </div>
                 <input
                   id="email"
@@ -150,12 +150,12 @@ const Login = () => {
 
             {/* Password Field */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-brand-coffee mb-2">
+              <label htmlFor="password" className="block text-sm font-medium text-zerelle-coffee mb-2">
                 {translations.form.password}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-brand-coffee-light" />
+                  <Lock className="h-5 w-5 text-zerelle-coffee-light" />
                 </div>
                 <input
                   id="password"
@@ -178,9 +178,9 @@ const Login = () => {
                   className="absolute inset-y-0 right-0 pr-3 flex items-center"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-5 w-5 text-brand-coffee-light hover:text-brand-coffee" />
+                    <EyeOff className="h-5 w-5 text-zerelle-coffee-light hover:text-zerelle-coffee" />
                   ) : (
-                    <Eye className="h-5 w-5 text-brand-coffee-light hover:text-brand-coffee" />
+                    <Eye className="h-5 w-5 text-zerelle-coffee-light hover:text-zerelle-coffee" />
                   )}
                 </button>
               </div>
@@ -202,15 +202,15 @@ const Login = () => {
                   id="remember-me"
                   name="remember-me"
                   type="checkbox"
-                  className="h-4 w-4 text-brand-coffee focus:ring-brand-coffee border-brand-tortilla-dark rounded"
+                  className="h-4 w-4 text-zerelle-coffee focus:ring-zerelle-coffee border-zerelle-tortilla-dark rounded"
                 />
-                <label htmlFor="remember-me" className="ml-2 block text-sm text-brand-coffee-light">
+                <label htmlFor="remember-me" className="ml-2 block text-sm text-zerelle-coffee-light">
                   {translations.form.rememberMe}
                 </label>
               </div>
               <Link
                 to="/forgot-password"
-                className="text-sm text-brand-coffee hover:text-brand-coffee-light transition-colors"
+                className="text-sm text-zerelle-coffee hover:text-zerelle-coffee-light transition-colors"
               >
                 {translations.form.forgotPassword}
               </Link>
@@ -239,10 +239,10 @@ const Login = () => {
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-brand-tortilla-dark"></div>
+                <div className="w-full border-t border-zerelle-tortilla-dark"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-brand-coffee-light">{translations.social.orContinueWith}</span>
+                <span className="px-2 bg-white text-zerelle-coffee-light">{translations.social.orContinueWith}</span>
               </div>
             </div>
 
@@ -282,11 +282,11 @@ const Login = () => {
           transition={{ delay: 0.4 }}
           className="text-center"
         >
-          <p className="text-brand-coffee-light">
+          <p className="text-zerelle-coffee-light">
             {translations.signup.noAccount}{' '}
             <Link
               to="/signup"
-              className="font-medium text-brand-coffee hover:text-brand-coffee-light transition-colors"
+              className="font-medium text-zerelle-coffee hover:text-zerelle-coffee-light transition-colors"
             >
               {translations.signup.signUpHere}
             </Link>
